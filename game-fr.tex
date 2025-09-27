@@ -1,0 +1,241 @@
+\documentclass[11pt]{beamer}
+\usetheme{Madrid}
+\usefonttheme{serif}
+
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}  
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{scratch3}
+\usepackage{etoolbox}
+
+\usepackage{transparent}
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\tg}{tg}
+
+\setbeamertemplate{caption}[numbered]
+
+\author[Unknown]{Unknown}
+\title{Création d'un jeu}
+% Informe o seu email de contato no comando a seguir
+% Por exemplo, alcebiades.col@ufes.br
+\newcommand{\email}{benoit@debiolley.be}
+\newcommand\getcurrentref[1]{%
+ \ifnumequal{\value{#1}}{0}
+  {??}
+  {\the\value{#1}}%
+}  
+%\setbeamercovered{transparent} 
+\setbeamertemplate{navigation symbols}{} 
+\graphicspath{ {./images/} }
+\logo{\includegraphics[scale=0.08]{imagens/logo-coderdojo.png}}
+\institute[]{CoderDojo Belgium : Coderdojo Forest} 
+\date{\today} 
+%\subject{}
+
+% ---------------------------------------------------------
+% Selecione um estilo de referência
+\bibliographystyle{apalike}
+
+%\bibliographystyle{abbrv}
+%\setbeamertemplate{bibliography item}{\insertbiblabel}
+% ---------------------------------------------------------
+
+% ---------------------------------------------------------
+% Incluir os slides nos quais as referências foram citadas
+%\usepackage[brazilian,hyperpageref]{backref}
+
+%\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+%\renewcommand{\backref}{}
+%\renewcommand*{\backrefalt}[4]{
+%	\ifcase #1 %
+%		Nenhuma citação no texto.%
+%	\or
+%		Citado na página #2.%
+%	\else
+%		Citado #1 vezes nas páginas #2.%
+%	\fi}%
+% ---------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Création d'un jeu}
+\tableofcontents 
+\end{frame}
+
+% \section{Introdução}
+
+% \begin{frame}{Introdução}
+%  Texto referente à introdução.
+% \end{frame}
+
+\section{Les personnages et l'arrière plan}
+
+\begin{frame}{Etape \getcurrentref{section} : Les personnages et l'arrière plan}
+  \begin{figure}[htb]
+    \centering
+    \includegraphics[scale=0.5]{fullgamecapture}
+\end{figure}
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Ajouter les personnages}
+  Capture <ajouter un sprite>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Ajouter un arrière plan}
+  Capture <ajouter un arrière plan>
+\end{frame}
+
+\begin{frame}{Etape \getcurrentref{section} : Positionner la chauve-souris}
+  Image <sprite chauve-souris>
+
+  \begin{scratch}
+    \blockinit{quand \greenflag est cliqué}
+    \blocklook{mettre la taille à \ovalnum{60} \% de la taille initiale}
+    \blockmove{aller à x: \ovalnum{0} y: \ovalnum{120}}
+  \end{scratch}
+\end{frame}
+
+\begin{frame}{Etape \getcurrentref{section} : Positionner la fusée}
+  Image <sprite fusée>
+
+  \begin{scratch}
+    \blockinit{quand \greenflag est cliqué}
+    \blocklook{mettre la taille à \ovalnum{60} \% de la taille initiale}
+    \blockmove{aller à x: \ovalnum{0} y: \ovalnum{-100}}
+  \end{scratch}
+\end{frame}
+
+\section{Faire bouger la fusée}
+\begin{frame}{Etape \getcurrentref{section} : Faire bouger la fusée}
+  Capture <bouger la fusée>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Faire bouger la fusée}
+  % \begin{footnotesize}
+
+  % \begin{scratch}
+  %   \blockinit{quand \greenflag est cliqué}
+  %   \blocklook{mettre la taille à \ovalnum{60} \% de la taille initiale}
+  %   \blockmove{aller à x: \ovalnum{0} y: \ovalnum{-100}}
+  % \end{scratch}
+  Image <sprite fusée>
+
+  \begin{scratch}
+    \blockinit{quand la touche \selectmenu{flèche droite} est pressée}
+    \blockmove{avancer de \ovalnum{10} pas}
+  \end{scratch}
+  \begin{scratch}
+    \blockinit{quand la touche \selectmenu{flèche gauche} est pressée}
+    \blockmove{avancer de \ovalnum{-10} pas}
+  \end{scratch}
+% \end{footnotesize}
+\end{frame}
+\section{Faire voler la chauve-souris}
+\begin{frame}{Etape \getcurrentref{section} : Faire voler la chauve-souris}
+  Capture <voler la chauve-souris>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Faire voler la chauve-souris}
+  Image <sprite chauve-souris>
+
+\begin{footnotesize}
+  \begin{scratch}
+
+    \transparent{0.6}%
+    \blockinit{quand \greenflag est cliqué}
+    \blocklook{mettre la taille à \ovalnum{60} \% de la taille initiale}
+    \blockmove{aller à x: \ovalnum{0} y: \ovalnum{-100}}
+    \transparent{1}%
+    \blockinfloop{répéter indéfiniment}
+    {
+      \blockmove{avancer de \ovalnum{10} pas}
+      \blocklook{costume suivant}
+      \blockcontrol{attendre \ovalnum{0.5} secondes}
+    }
+    
+  \end{scratch}
+\end{footnotesize}
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Faire voler la chauve-souris - Retourner au début}
+  Image <sprite chauve-souris>
+\setscratch{scale=0.7}
+  \begin{scratch}
+
+    \transparent{0.6}%
+    \blockinit{quand \greenflag est cliqué}
+    \blocklook{mettre la taille à \ovalnum{60} \% de la taille initiale}
+    \blockmove{aller à x: \ovalnum{0} y: \ovalnum{-100}}
+    \blockinfloop{répéter indéfiniment}
+    {
+      \blockmove{avancer de \ovalnum{10} pas}
+      \blocklook{costume suivant}
+      \blockcontrol{attendre \ovalnum{0.5} secondes}
+      \transparent{1}%
+      \blockif{si \boolsensing{touche le \selectmenu{bord} ?} alors}
+      {
+        \blockmove{aller à x: \ovalnum{-180} y: \ovalnum{120} }
+      }
+      \transparent{0.6}%
+    }
+  \end{scratch}
+
+\end{frame}
+\section{Créer le sprite laser}
+\begin{frame}{Etape \getcurrentref{section} : Créer le sprite laser}
+  <capture fullscreen>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Créer le sprite laser}
+  <capture dessiner sprite laser>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Centrer le sprite laser}
+  <capture centre sprite laser>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Afficher et déplacer le laser}
+  <iamge sprite laser>
+  \setscratch{scale=0.7}
+  \begin{scratch}
+    \blockinit{quand \greenflag est cliqué}
+    \blocklook{deplacer de \ovalnum{1} plans vers \selectmenu{arrière}}
+    \blocklook{cacher}
+  \end{scratch}
+
+\vspace*{10px}
+  \begin{scratch}
+    \blockinit{quand la touche \selectmenu{espace} est pressée}
+    \blockmove{aller à \selectmenu{Rocketship}}
+    \blocklook{montrer}
+    \blockrepeat{répéter \ovalnum{30} fois}
+    {
+      \blockmove{ajouter \ovalnum{10} à y}
+    }
+    \blocklook{cacher}
+  \end{scratch}
+\end{frame}
+\section{Toucher la chauve-souris}
+\section{Le score}
+\section{Ajouter des niveaux}
+\section{Changer de décors avec les niveaux}
+\section{Fin !}
+
+\begin{frame}
+
+\begin{center}
+    Merci!
+    
+    \email
+\end{center}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagens/logo-coderdojo}
+\end{figure}
+
+\end{frame}
+
+\end{document}
