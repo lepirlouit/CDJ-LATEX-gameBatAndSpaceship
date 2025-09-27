@@ -275,6 +275,59 @@
   \end{scratch}
 \end{frame}
 \section{Ajouter des niveaux}
+\begin{frame}{Etape \getcurrentref{section} : Ajouter des niveaux}
+  <capture fullscreen>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Créer la variable niveau}
+  <capture créer variable niveau>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Passer au niveau 2}
+  <sprite Rocketship>
+  \setscratch{scale=0.6}
+  \begin{scratch}
+    \transparent{0.6}%
+    \blockinit{quand \greenflag est cliqué}
+    \blocklook{mettre la taille à \ovalnum{60} \% de la taille initiale}
+    \blockmove{aller à x: \ovalnum{0} y: \ovalnum{-100}}
+    \blockvariable{mettre \selectmenu{Score} à \ovalnum{0}}
+    \transparent{1}%
+    \blockvariable{mettre \selectmenu{niveau} à \ovalnum{1}}
+  \end{scratch}
+
+  \begin{scratch}
+    \transparent{0.6}%
+    \blockinit{quand je reçois \selectmenu{touché}}
+    \blockvariable{ajouter \ovalnum{1} à \selectmenu{Score}}
+    \transparent{1}%
+    \blockif{si \booloperator{\ovalvariable{Score} > \ovalnum{10}} alors}
+    {
+      \blockvariable{mettre \selectmenu{niveau} à \ovalnum{2}}
+    }
+  \end{scratch}
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Passer au niveau 3,4,... en dupliquant}
+  <sprite Rocketship>
+  \setscratch{scale=0.6}
+    \begin{scratch}
+    \transparent{0.6}%
+    \blockinit{quand je reçois \selectmenu{touché}}
+    \blockvariable{ajouter \ovalnum{1} à \selectmenu{Score}}
+    \blockif{si \booloperator{\ovalvariable{Score} > \ovalnum{10}} alors}
+    {
+      \blockvariable{mettre \selectmenu{niveau} à \ovalnum{2}}
+    }
+    \transparent{1}%
+    \blockif{si \booloperator{\ovalvariable{Score} > \ovalnum{20}} alors}
+    {
+      \blockvariable{mettre \selectmenu{niveau} à \ovalnum{3}}
+    }
+    \blockif{si \booloperator{\ovalvariable{Score} > \ovalnum{30}} alors}
+    {
+      \blockvariable{mettre \selectmenu{niveau} à \ovalnum{4}}
+    }
+    \transparent{1}%
+  \end{scratch}
+\end{frame}
 \section{Changer de décors avec les niveaux}
 \section{Fin !}
 
