@@ -251,6 +251,29 @@
   \end{scratch}
 \end{frame}
 \section{Le score}
+\begin{frame}{Etape \getcurrentref{section} : Le Score}
+  <capture fullscreen>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Créer la variable "Score"}
+  <capture creer variable>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Augmenter le score}
+  <sprite Rocketship>
+  \setscratch{scale=0.7}
+  \begin{scratch}
+    \transparent{0.6}%
+    \blockinit{quand \greenflag est cliqué}
+    \blocklook{mettre la taille à \ovalnum{60} \% de la taille initiale}
+    \blockmove{aller à x: \ovalnum{0} y: \ovalnum{-100}}
+    \transparent{1}%
+    \blockvariable{mettre \selectmenu{Score} à \ovalnum{0}}
+  \end{scratch}
+
+  \begin{scratch}
+    \blockinit{quand je reçois \selectmenu{touché}}
+    \blockvariable{ajouter \ovalnum{1} à \selectmenu{Score}}
+  \end{scratch}
+\end{frame}
 \section{Ajouter des niveaux}
 \section{Changer de décors avec les niveaux}
 \section{Fin !}
