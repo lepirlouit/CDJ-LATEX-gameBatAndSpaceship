@@ -177,7 +177,7 @@
       \blocklook{costume suivant}
       \blockcontrol{attendre \ovalnum{0.5} secondes}
       \transparent{1}%
-      \blockif{si \boolsensing{touche le \selectmenu{bord} ?} alors}
+      \blockif{si \boolsensing{touche le \ovalsensing*{bord} ?} alors}
       {
         \blockmove{aller à x: \ovalnum{-180} y: \ovalnum{120} }
       }
@@ -197,7 +197,7 @@
   <capture centre sprite laser>
 \end{frame}
 \begin{frame}{Etape \getcurrentref{section} : Afficher et déplacer le laser}
-  <iamge sprite laser>
+  <image sprite laser>
   \setscratch{scale=0.7}
   \begin{scratch}
     \blockinit{quand \greenflag est cliqué}
@@ -208,7 +208,7 @@
 \vspace*{10px}
   \begin{scratch}
     \blockinit{quand la touche \selectmenu{espace} est pressée}
-    \blockmove{aller à \selectmenu{Rocketship}}
+    \blockmove{aller à \ovalmove*{Rocketship}}
     \blocklook{montrer}
     \blockrepeat{répéter \ovalnum{30} fois}
     {
@@ -218,6 +218,38 @@
   \end{scratch}
 \end{frame}
 \section{Toucher la chauve-souris}
+\begin{frame}{Etape \getcurrentref{section} : Toucher la chauve-souris}
+  <capture fullscreen>
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Toucher la chauve-souris}
+  <image sprite laser>
+  \setscratch{scale=0.7}
+    \begin{scratch}
+    \transparent{0.6}%
+    \blockinit{quand la touche \selectmenu{espace} est pressée}
+    \blockmove{aller à \ovalmove*{Rocketship}}
+    \blocklook{montrer}
+    \blockrepeat{répéter \ovalnum{30} fois}
+    {
+      \blockmove{ajouter \ovalnum{10} à y}
+      \transparent{1}%
+      \blockif{si \boolsensing{touche le \ovalsensing*{Bat} ?} alors}
+      {
+        \blocklook{cacher}
+        \blockcontrol{envoyer à tous: \ovalcontrol*{touché}}
+      }
+      \transparent{0.6}%
+    }
+    \blocklook{cacher}
+  \end{scratch}
+\end{frame}
+\begin{frame}{Etape \getcurrentref{section} : Toucher la chauve-souris}
+  <image sprite Bat>
+  \begin{scratch}
+\blockinit{quand je reçois \selectmenu{touché}}
+\blocklook{dire \ovalnum{Aie !} pendant \ovalnum{0.5} secondes}
+  \end{scratch}
+\end{frame}
 \section{Le score}
 \section{Ajouter des niveaux}
 \section{Changer de décors avec les niveaux}
